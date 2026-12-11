@@ -1,5 +1,6 @@
+
 steps:
-  # Deploy the DAG file to the new Cloud Composer environment.
+  # 1. Deploy Investment DAG to Cloud Composer
   - id: deploy-investment-dag
     name: gcr.io/cloud-builders/gsutil
     args:
@@ -7,7 +8,7 @@ steps:
       - DAG/Invest_pipeline_dag.py
       - gs://${_COMPOSER_BUCKET}/dags/Invest_pipeline_dag.py
 
-  # Deploy SQL files beside the DAG.
+  # 2. Deploy all SQL files, including Audit.sql
   - id: deploy-sql-files
     name: gcr.io/cloud-builders/gsutil
     args:
@@ -18,7 +19,7 @@ steps:
       - gs://${_COMPOSER_BUCKET}/dags/SQL
 
 substitutions:
-  _COMPOSER_BUCKET: us-central1-sureshdag-135f2b27-bucket
+ _COMPOSER_BUCKET: us-central1-sureshdag-41d5cf3a-bucket
 
 options:
   logging: CLOUD_LOGGING_ONLY
