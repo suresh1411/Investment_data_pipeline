@@ -15,8 +15,8 @@ steps:
       - -m
       - rsync
       - -r
-      - SQL
-      - gs://${_COMPOSER_BUCKET}/dags/SQL
+      - SQL/Investment
+      - gs://${_COMPOSER_BUCKET}/dags/SQL/Investment
 
 substitutions:
  _COMPOSER_BUCKET: us-central1-sureshdag-41d5cf3a-bucket
