@@ -57,7 +57,7 @@ GOLDEN_AUDIT_TABLE = (
 #     Audit.sql
 # ==================================================
 DAG_DIR = Path(__file__).resolve().parent
-SQL_DIR = DAG_DIR / "SQL"
+SQL_DIR = DAG_DIR / "SQL" / "Investment"
 
 
 def read_sql(filename: str) -> str:
