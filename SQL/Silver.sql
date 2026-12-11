@@ -37,9 +37,13 @@ CREATE TABLE IF NOT EXISTS
   FROM 
   `suresh-dataengineering.Bronze_layer.Products_raw_data`
   WHERE 
-      SAFE_CAST(Product_id as INT64) AS Product_id IS NOT NULL
-  ROW_NUMBER() OVER(PARTITION BY Product_id ORDER BY Loaded_timestamp DESC
-  )=1;
+      WHERE 
+    SAFE_CAST(Product_id AS INT64) IS NOT NULL
+QUALIFY
+    ROW_NUMBER() OVER(
+        PARTITION BY Product_id
+        ORDER BY Loaded_timestamp DESC
+    ) = 1;
 
 
     
