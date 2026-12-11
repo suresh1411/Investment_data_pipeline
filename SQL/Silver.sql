@@ -24,3 +24,26 @@ QUALIFY ROW_NUMBER() OVER (
   PARTITION BY SAFE_CAST(Customer_Id AS INT64)
   ORDER BY Loaded_timestamp DESC
 ) = 1;
+
+
+CREATE TABLE IF NOT EXISTS
+  `suresh-dataengineering.Silver_layer.Products_stage_data` 
+  AS
+  SELECT 
+  SAFE_CAST(Product_id as INT64) AS Product_id,
+  Product_name,
+  Categoty,
+  Loaded_timestamp
+  FROM 
+  `suresh-dataengineering.Bronze_layer.Products_raw_data`
+  WHERE 
+      WHERE 
+    SAFE_CAST(Product_id AS INT64) IS NOT NULL
+QUALIFY
+    ROW_NUMBER() OVER(
+        PARTITION BY Product_id
+        ORDER BY Loaded_timestamp DESC
+    ) = 1;
+
+
+    

@@ -17,6 +17,6 @@ CREATE TABLE  IF NOT EXISTS
   Product_name STRING,
   Category STRING,
   Price STRING,
-  TIMESTAMP AS Loaded_timestamp
+  TILoaded_timestamp TIMESTAMP
 );
 
