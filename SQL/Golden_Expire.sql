@@ -22,3 +22,20 @@ WHEN MATCHED AND (
 THEN UPDATE SET
   T.Is_Current = FALSE,
   T.Effective_End_Date = CURRENT_TIMESTAMP();
+
+
+  MERGE `suresh-dataengineering.Golden_layer.Products_curated_data` T
+  using (select *from `suresh-dataengineering.Silver_layer.Products_stage_data` 
+  WHERE SAFE_CAST(Product_id as INT64) AS Product_id IS NOT NULL
+  ROW_NUMBER() OVER(PARTITION BY Product_id ORDER BY Loaded_timestamp DESC)=1) S
+  ON T.Product_id=S.Product_id 
+  WHEN MATCHED AND (
+  T.Product_name IS DISTINCT FROM S.Product_name,
+  T.Category IS DISTINCT FROM S.Category,
+  T.Loaded_timestamp IS DISTINCT FROM S.Loaded_timestamp)
+  THEN UPDATE SET
+  T.Is_Current=FALSE,
+  T.Effective_End_Date=CURRENT_TIMESTAMP()
+
+  
+
